@@ -140,8 +140,14 @@ function arrancar() {
   const repartirPremios = (resumen) => {
     if (!resumen.played) return null;
 
-    const ganado = profile.addMatchReward();
-    const partes = [`+${ganado} pavos`];
+    // Los pavos dependen del PUESTO: ganar da 200 y de ahi baja.
+    const ganado = profile.addMatchReward({
+      won: resumen.result === 'victoria',
+      placement: resumen.placement,
+    });
+    const partes = [resumen.placement && resumen.result !== 'victoria'
+      ? `+${ganado} pavos (puesto ${resumen.placement})`
+      : `+${ganado} pavos`];
 
     // JULEN DEFENSA: un extra por cada oleada aguantada.
     if (resumen.waves > 0) {

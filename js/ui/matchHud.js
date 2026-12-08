@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------
  * Interfaz propia del battle royale:
  *
- *   arriba a la derecha -> VIVOS: 51  y  KILLS: 0
+ *   arriba a la derecha -> VIVOS: 75  y  KILLS: 0
  *   debajo              -> registro de bajas ("X elimino a Y")
  *   pantalla completa   -> derrota ("Te ha eliminado X") o victoria
  *
@@ -266,7 +266,7 @@ export function drawEndScreen(ctx, match, view, time) {
 
     ctx.font = 'bold 17px "Trebuchet MS", sans-serif';
     ctx.fillStyle = '#eaf1ff';
-    ctx.fillText('Ultimo en pie de 51 jugadores', cx, cy - 14);
+    ctx.fillText(`Ultimo en pie de ${match.totalPlayers} jugadores`, cx, cy - 14);
   } else {
     ctx.font = 'bold 38px "Trebuchet MS", sans-serif';
     ctx.lineWidth = 5;
@@ -287,7 +287,10 @@ export function drawEndScreen(ctx, match, view, time) {
   // Puesto y bajas
   ctx.font = 'bold 15px "Trebuchet MS", sans-serif';
   ctx.fillStyle = 'rgba(234, 241, 255, 0.85)';
-  const puesto = match.placement ? `Puesto #${match.placement} de 51` : '';
+  // El total sale de la partida: en el royale son 75, en Blitz 32 y en
+  // duos/escuadron se cuentan equipos (antes ponia "de 51" a secas).
+  const total = match.teamSize > 1 ? Math.ceil(match.totalPlayers / match.teamSize) : match.totalPlayers;
+  const puesto = match.placement ? `Puesto #${match.placement} de ${total}` : '';
   ctx.fillText(`${puesto}    ·    Kills: ${match.kills}`, cx, cy + (victoria ? 26 : 46));
 
   // Pie

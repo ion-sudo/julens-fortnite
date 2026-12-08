@@ -9,7 +9,7 @@
  */
 
 import {
-  CATEGORIES, DEFAULT_EQUIPPED, STARTING_VBUCKS, MATCH_REWARD, findCosmetic,
+  CATEGORIES, DEFAULT_EQUIPPED, STARTING_VBUCKS, pavosPorPartida, findCosmetic,
 } from '../data/cosmetics.js';
 import { missionById } from '../data/missions.js';
 import { minigameById, isBetter } from '../data/minigames.js';
@@ -256,15 +256,18 @@ export class Profile {
   }
 
   /**
-   * Recompensa por jugar una partida.
-   * Cuando existan los bots y el final de partida de verdad, bastara con
-   * llamar a esto solo cuando el jugador GANE.
+   * Recompensa por jugar una partida: DEPENDE DEL PUESTO.
+   * Ganar da 200 pavos y de ahi va bajando (ver pavosPorPartida en
+   * data/cosmetics.js). Antes daba 50 fijos, ganaras o cayeras el primero.
+   *
+   * @param {object} [resultado] { won, placement } como lo arma endMatch
    * @returns {number} pavos ganados
    */
-  addMatchReward() {
-    this.addVbucks(MATCH_REWARD);
+  addMatchReward(resultado = {}) {
+    const pavos = pavosPorPartida(resultado);
+    this.addVbucks(pavos);
     this.matchesPlayed = (this.matchesPlayed || 0) + 1;
-    return MATCH_REWARD;
+    return pavos;
   }
 
   /* =============================================================

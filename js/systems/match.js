@@ -497,6 +497,16 @@ export class MatchManager {
     return quien.alive || !!this.respawn?.sostenido(quien);
   }
 
+  /**
+   * CUANTOS JUGABAN en total: el jugador mas todos los bots, caidos
+   * incluidos. La pantalla de fin lo necesita para el "puesto X de Y";
+   * antes ese Y estaba escrito a mano (51) y no cuadraba ni con el royale
+   * (75) ni con Blitz (32) ni con los duos.
+   */
+  get totalPlayers() {
+    return this.bots.length + 1;
+  }
+
   /** Vivos que quedan: el jugador (si sigue) mas los bots en pie. */
   get aliveCount() {
     let n = this._enJuego(this.player) ? 1 : 0;

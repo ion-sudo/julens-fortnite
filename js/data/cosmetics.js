@@ -21,8 +21,32 @@ import { RARITIES, RARITY_ORDER } from './rarities.js';
 /** Pavos con los que empieza un jugador nuevo: se empieza de cero. */
 export const STARTING_VBUCKS = 0;
 
-/** Pavos que se ganan al terminar una partida. */
-export const MATCH_REWARD = 50;
+/** Pavos de una VICTORIA (quedar el primero). */
+export const MATCH_REWARD = 200;
+
+/** Lo minimo que se llevan por jugar, aunque caigas el primero. */
+export const MIN_MATCH_REWARD = 15;
+
+/**
+ * PAVOS SEGUN EL PUESTO
+ * ---------------------------------------------------------------
+ * Ganar da 200. A partir de ahi baja: cuanto antes te eliminan, menos.
+ * La raiz cuadrada hace que la bajada sea fuerte al principio y suave al
+ * final, que es lo justo (del 1 al 5 hay mucha diferencia; del 50 al 60,
+ * ninguna).
+ *
+ *   puesto 1 -> 200    puesto 8  -> 71    puesto 30 -> 37
+ *   puesto 2 -> 141    puesto 10 -> 63    puesto 50 -> 28
+ *   puesto 5 ->  89    puesto 20 -> 45    puesto 75 -> 23
+ *
+ * Sin puesto (salir por Escape en pie, o los modos que no reparten
+ * puestos) se llevan el minimo.
+ */
+export function pavosPorPartida({ won = false, placement = null } = {}) {
+  if (won) return MATCH_REWARD;
+  if (!placement || placement < 1) return MIN_MATCH_REWARD;
+  return Math.max(MIN_MATCH_REWARD, Math.round(MATCH_REWARD / Math.sqrt(placement)));
+}
 
 /* =============================================================
    SKINS
