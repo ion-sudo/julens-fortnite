@@ -387,6 +387,17 @@ export class BootScreen {
     ctx.fillStyle = 'rgba(210, 200, 240, 0.55)';
     ctx.fillText('Hecho con HTML, CSS y JavaScript · sin librerias', w - 40, h - 34);
 
+    // AVISO DE FAN, debajo del anterior. En pantallas estrechas se parte
+    // en dos lineas para que no se salga por la izquierda.
+    ctx.font = '11px "Trebuchet MS", sans-serif';
+    ctx.fillStyle = 'rgba(210, 200, 240, 0.5)';
+    if (w < 700) {
+      ctx.fillText('Juego creado por un fan de FORTNITE.', w - 40, h - 32 + 16);
+      ctx.fillText('No hecho por Epic Games ni creado por un creador de Epic Games.', w - 40, h - 32 + 30);
+    } else {
+      ctx.fillText('Juego creado por un fan de FORTNITE. No hecho por Epic Games ni creado por un creador de Epic Games.', w - 40, h - 16);
+    }
+
     ctx.restore();
   }
 }
